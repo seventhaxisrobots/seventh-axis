@@ -35,6 +35,7 @@ export function pages(root = ROOT): { pages: Page[]; notes: Doc[] } {
       prose(need("about"), "about"),
       contact(),
       prose(need("privacy"), "none"),
+      prose(need("kata-privacy"), "none"),
       prose(need("terms"), "none"),
       prose(need("cookies"), "none"),
       notFound(),

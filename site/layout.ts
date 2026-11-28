@@ -72,7 +72,7 @@ function footer(): string {
     <div class="footer__cols">
       <div><a href="/">Kata</a><a href="/docs">Docs</a><a href="/notes">Notes</a><a href="/pricing">Pricing</a><a href="/docs/safety">Safety</a></div>
       <div><a href="/about">About</a><a href="/contact">Talk to us</a><a href="${KATA.skills}">Claude skills</a><a href="${COMPANY.github}">GitHub</a></div>
-      <div><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/cookies">Cookies</a><button type="button" data-cookie-settings>Cookie settings</button></div>
+      <div><a href="/privacy">Privacy</a><a href="/kata-privacy">Kata privacy</a><a href="/terms">Terms</a><a href="/cookies">Cookies</a><button type="button" data-cookie-settings>Cookie settings</button></div>
       <div><span class="muted">For agents</span><a class="mono small" href="/llms.txt">/llms.txt</a><a class="mono small" href="/openapi.json">/openapi.json</a><a class="mono small" href="${KATA.mcp}">Kata MCP</a></div>
     </div>
   </div>

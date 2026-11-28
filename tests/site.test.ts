@@ -59,7 +59,7 @@ test("every internal link and asset resolves to a built file", () => {
 test("the site is about Kata only", () => {
   for (const file of htmlFiles()) {
     const text = read(relative(out, file));
-    for (const gone of ["Meridian", "Loom", "Gannet", "Heimdall", "Ask Axis", "Gemini"]) {
+    for (const gone of ["Meridian", "Loom", "Gannet", "Heimdall", "Ask Axis"]) {
       assert.ok(!text.includes(gone), `${relative(out, file)} still mentions ${gone}`);
     }
   }

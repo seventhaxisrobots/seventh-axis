@@ -16,7 +16,7 @@ This notice is issued by {{legalEntity}} ("Seventh Axis", "we", "us"), based in 
 
 Questions or requests about your data: [{{email}}](mailto:{{email}}).
 
-This notice covers this website. Kata itself, at kata-seventh-axis.vercel.app and in Kata for Windows, has its own terms with your workspace.
+This notice covers this website. Kata itself, on the web, in Kata for Windows and through the Claude connector, has its own [privacy notice for Kata](/kata-privacy).
 
 ## 2. What we collect
 

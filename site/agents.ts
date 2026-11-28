@@ -47,7 +47,7 @@ ${list((p) => ["/about", "/contact"].includes(p.path))}
 
 ## Optional
 
-${list((p) => ["/privacy", "/terms", "/cookies"].includes(p.path))}
+${list((p) => ["/privacy", "/kata-privacy", "/terms", "/cookies"].includes(p.path))}
 `;
 }
 
