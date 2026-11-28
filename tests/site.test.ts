@@ -94,6 +94,13 @@ test("the docs sidebar names every doc exactly once", () => {
   assert.deepEqual([...slugs].sort(), files);
 });
 
+test("vercel.json is valid and builds the site into dist", () => {
+  const config = JSON.parse(readFileSync(join(import.meta.dirname, "../vercel.json"), "utf8"));
+  assert.equal(config.outputDirectory, "dist");
+  assert.equal(config.buildCommand, "npm run build");
+  for (const h of config.headers) assert.ok(!h.source.includes("\\"), `${h.source}: Vercel patterns need no backslashes`);
+});
+
 test("the form and the API offer the same topics", () => {
   assert.deepEqual(Object.keys(FORM_TOPICS), [...TOPICS]);
 });
