@@ -93,7 +93,7 @@ export function home(notes: Doc[]): Page {
   <figure class="frame" aria-labelledby="frame-caption">
     <div class="frame__bar"><span><strong>Kata</strong> <span class="muted">/</span> ${esc(DEMO_RUN.cell)}</span><span class="status status--clear">Sandbox · simulated</span></div>
     <div class="frame__body">
-      <div class="frame__twin">${img("iso", "Kata's sandbox: the demo cell with a UR10e between a conveyor of boxes, two pallets, a reject bin and a CNC machine, its reach drawn as a circle", "(max-width: 900px) 100vw, 760px", false)}</div>
+      <div class="frame__twin">${img("iso", "Kata's sandbox: the demo cell with a UR10e between a conveyor of boxes, two pallets, a reject bin and a CNC machine, its reach drawn as a circle", "(max-width: 900px) 100vw, 800px", false)}</div>
       <div class="frame__panel">
         <div><span class="label">Instruction</span><p style="font-size:var(--i-t-panel);color:var(--i-ink);font-weight:500">“${esc(DEMO_RUN.instruction)}”</p></div>
         <div><h3>Program</h3><ol class="plan">${steps}</ol></div>
@@ -110,9 +110,9 @@ export function home(notes: Doc[]): Page {
   <p class="caption" id="frame-caption">Kata's demo cell. The program and its numbers are what the sandbox returned for this instruction.</p>
 </div>
 
-<div class="wrap" style="padding-top:96px">
-  <section class="section" aria-labelledby="how">
-    <h2 id="how" style="margin-bottom:24px">From a sentence to a running cell</h2>
+<div class="wrap sections">
+  <section aria-labelledby="how">
+    <h2 id="how" class="section__title">From a sentence to a running cell</h2>
     <ol class="steps">
       <li><span class="num">01</span><h3>Say it</h3><p>Type or speak the task the way your team says it, in ${langs}. Or ask Claude.</p></li>
       <li><span class="num">02</span><h3>The AI tests it</h3><p>The program runs in our sandbox against the digital copy of your cell. Anything that fails goes back to the AI to fix before you see it.</p></li>
@@ -121,42 +121,37 @@ export function home(notes: Doc[]): Page {
     </ol>
   </section>
 
-  <section class="section split" aria-labelledby="sandbox">
-    <div class="split__text">
+  <section class="cols cols--5-7" aria-labelledby="sandbox">
+    <div class="col">
       <h2 id="sandbox">The sandbox catches what a language model can't</h2>
       <p>A model can write a robot program from a sentence. It can't tell whether the arm reaches, whether the part is too heavy, or whether it's about to stack a box on a fragile one. Our sandbox checks every move against your cell and tells the AI exactly what to fix.</p>
-      <p><a href="/notes/how-the-sandbox-checks-a-program">Three real runs, explained</a></p>
-    </div>
-    <div class="split__body" style="display:flex;flex-direction:column;gap:24px">
-      <div class="table-box">
-        <table>
-          <thead><tr><th>Check</th><th>What it means</th><th class="r">On the demo cell</th></tr></thead>
-          <tbody>
-            <tr><td>Reach</td><td>Every target is inside the arm's envelope</td><td class="r"><span class="num">${DEMO_RUN.reachMm}</span> <span class="unit">mm</span></td></tr>
-            <tr><td>Joint limits</td><td>No joint is driven past its range on the way</td><td class="r"><span class="num">6</span> <span class="unit">joints</span></td></tr>
-            <tr><td>Collisions</td><td>The whole arm, the tool and the part clear every fixture</td><td class="r"><span class="num">0</span> <span class="unit">contacts</span></td></tr>
-            <tr><td>Payload</td><td>The part stays within what the arm can lift</td><td class="r"><span class="num">${DEMO_RUN.payloadKg}</span> <span class="unit">kg max</span></td></tr>
-            <tr><td>Fit</td><td>Each part fits where it's placed, slot by slot and layer by layer</td><td class="r muted">per slot</td></tr>
-            <tr><td>Fragile parts</td><td>Slowed while carried; nothing stacked on top</td><td class="r"><span class="num">${DEMO_RUN.fragileSpeedMmS}</span> <span class="unit">mm/s</span></td></tr>
-          </tbody>
-        </table>
-      </div>
       <div class="refusal">
         <div class="refusal__head"><span>What the AI hears back</span><span class="status status--fault">Not clean</span></div>
         <p>Step 1: that weighs more than the arm's ${DEMO_RUN.payloadKg} kg payload. It needs a forklift or two people.</p>
         <p>Step 4: I won't stack anything on a fragile box.</p>
       </div>
+      <p><a href="/notes/how-the-sandbox-checks-a-program">Three real runs, explained</a></p>
+    </div>
+    <div class="table-box">
+      <table>
+        <thead><tr><th>Check</th><th>What it means</th><th class="r">On the demo cell</th></tr></thead>
+        <tbody>
+          <tr><td>Reach</td><td>Every target is inside the arm's envelope</td><td class="r"><span class="num">${DEMO_RUN.reachMm}</span> <span class="unit">mm</span></td></tr>
+          <tr><td>Joint limits</td><td>No joint is driven past its range on the way</td><td class="r"><span class="num">6</span> <span class="unit">joints</span></td></tr>
+          <tr><td>Collisions</td><td>The whole arm, the tool and the part clear every fixture</td><td class="r"><span class="num">0</span> <span class="unit">contacts</span></td></tr>
+          <tr><td>Payload</td><td>The part stays within what the arm can lift</td><td class="r"><span class="num">${DEMO_RUN.payloadKg}</span> <span class="unit">kg max</span></td></tr>
+          <tr><td>Fit</td><td>Each part fits where it's placed, slot by slot and layer by layer</td><td class="r muted">per slot</td></tr>
+          <tr><td>Fragile parts</td><td>Slowed while carried; nothing stacked on top</td><td class="r"><span class="num">${DEMO_RUN.fragileSpeedMmS}</span> <span class="unit">mm/s</span></td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
-  <section class="section split" aria-labelledby="approval">
-    <div class="split__text">
+  <section class="cols">
+    <div class="col" aria-labelledby="approval">
       <h2 id="approval">We approve every program, and stand behind it</h2>
       <p>A clean program comes to us. We watch the full simulated run against your cell, read the script, and approve it for your robot, or send it back with what's wrong. Within ${mins} minutes, at any hour.</p>
-      <p>${LIABILITY}</p>
-      <p><a href="/docs/approving-and-running">How approval and running work</a></p>
-    </div>
-    <div class="split__body">
+      <p>${LIABILITY} <a href="/docs/approving-and-running">How approval works</a></p>
       <div class="record">
         <div class="record__head"><h3>Approval</h3><span class="status status--signal">Approved by Seventh Axis</span></div>
         <dl>
@@ -168,23 +163,19 @@ export function home(notes: Doc[]): Page {
         </dl>
       </div>
     </div>
-  </section>
-
-  <section class="section split" aria-labelledby="cell">
-    <div class="split__text">
+    <div class="col" aria-labelledby="cell">
       <h2 id="cell">Your cell, copied, and yours to change</h2>
-      <p>During onboarding we build a digital copy of your cell: the arm, its tool, the conveyors, pallets, machines and bins, the parts and the signals. That copy is what the sandbox tests against.</p>
-      <p>After that it's yours. Move a station, add a pallet, name a signal or change a part in Kata. A changed cell is validated again before it runs on a real arm.</p>
-      <p><a href="/docs/cells">Cells in the docs</a></p>
+      <p>During onboarding we build a digital copy of your cell: the arm, its tool, the stations, the parts and the signals. That copy is what the sandbox tests against.</p>
+      <p>After that it's yours: move a station, add a pallet, name a signal. A changed cell is validated again before it runs on a real arm. <a href="/docs/cells">Cells in the docs</a></p>
+      <figure class="figure">
+        ${img("top", "The demo cell from above: the reach circle covers both pallets, the reject bin, the parts table and the conveyor", "(max-width: 900px) 100vw, 560px").replace("<img ", '<img class="shot" ')}
+        <figcaption class="caption">The demo cell from above. The blue circle is the UR10e's reach, ${DEMO_RUN.reachMm} mm.</figcaption>
+      </figure>
     </div>
-    <figure class="split__body figure">
-      ${img("top", "The demo cell from above: the reach circle covers both pallets, the reject bin, the parts table and the conveyor", "(max-width: 900px) 100vw, 720px")}
-      <figcaption class="caption">The demo cell from above. The blue circle is the UR10e's reach, ${DEMO_RUN.reachMm} mm.</figcaption>
-    </figure>
   </section>
 
-  <section class="section" aria-labelledby="get-kata" id="get-kata">
-    <h2 style="margin-bottom:24px">Use it where you work</h2>
+  <section aria-labelledby="get-kata" id="get-kata">
+    <h2 class="section__title">Use it where you work</h2>
     <div class="tiles">
       <div class="tile">
         <h3>In the browser</h3>
@@ -207,22 +198,19 @@ export function home(notes: Doc[]): Page {
     </div>
   </section>
 
-  <section class="section" aria-labelledby="price">
-    <div class="plan-card">
+  <section class="cols cols--5-7">
+    <div class="plan-card plan-card--stack" aria-labelledby="price">
       <div class="plan-card__price">
         <h2 id="price">One price</h2>
         <p><span class="readout">${PRICE.label}</span> <span class="muted">${PRICE.per}</span></p>
         <div class="actions"><a class="btn btn-ink" href="/contact?topic=pilot">Talk to us</a><a class="btn btn-quiet" href="/pricing">What's included</a></div>
       </div>
-      <div class="plan-card__list">
-        <ul class="ticks">${INCLUDED.slice(0, 6).map((i) => `<li>${esc(i)}</li>`).join("")}</ul>
-      </div>
+      <div class="plan-card__list"><ul class="ticks ticks--one">${INCLUDED.slice(0, 5).map((i) => `<li>${esc(i)}</li>`).join("")}</ul></div>
     </div>
-  </section>
-
-  <section class="section" aria-labelledby="notes">
-    <div class="section__head"><h2 id="notes">Notes</h2><a href="/notes">All notes</a></div>
-    ${noteRows ? `<ul class="rows">${noteRows}</ul>` : `<p class="empty">No notes yet.</p>`}
+    <div aria-labelledby="notes">
+      <div class="section__head"><h2 id="notes">Notes</h2><a href="/notes">All notes</a></div>
+      ${noteRows ? `<ul class="rows rows--compact">${noteRows}</ul>` : `<p class="empty">No notes yet.</p>`}
+    </div>
   </section>
 </div>`;
 
@@ -328,20 +316,20 @@ export function pricing(): Page {
   const body = `
 <div class="wrap">
   <header class="pagehead"><h1>Pricing</h1><p class="lede">One price per robot cell. Everything Kata does is in it.</p></header>
-  <section class="section">
-    <div class="plan-card">
+  <section class="section cols cols--5-7">
+    <div class="plan-card plan-card--stack">
       <div class="plan-card__price">
         <h2>Kata</h2>
         <p><span class="readout">${PRICE.label}</span> <span class="muted">${PRICE.per}</span></p>
         <p class="muted">For any Universal Robots arm, UR3e to UR30.</p>
         <div class="actions"><a class="btn btn-ink" href="/contact?topic=pilot">Talk to us</a><a class="btn btn-quiet" href="${KATA.demo}">Try the demo</a></div>
       </div>
-      <div class="plan-card__list"><ul class="ticks">${INCLUDED.map((i) => `<li>${esc(i)}</li>`).join("")}</ul></div>
+      <div class="plan-card__list"><ul class="ticks ticks--one">${INCLUDED.map((i) => `<li>${esc(i)}</li>`).join("")}</ul></div>
     </div>
-  </section>
-  <section class="section" aria-labelledby="faq">
-    <h2 id="faq" style="margin-bottom:16px">Questions</h2>
-    <div class="faq">${FAQ.map((f) => `<details><summary>${esc(f.q)}</summary><div><p>${esc(f.a)}</p></div></details>`).join("")}</div>
+    <div aria-labelledby="faq">
+      <h2 id="faq" class="section__title">Questions</h2>
+      <div class="faq">${FAQ.map((f, i) => `<details${i === 0 ? " open" : ""}><summary>${esc(f.q)}</summary><div><p>${esc(f.a)}</p></div></details>`).join("")}</div>
+    </div>
   </section>
 </div>`;
   const markdown = `# Pricing
@@ -448,7 +436,7 @@ export function prose(doc: Doc, section: Page["section"]): Page {
     title: doc.title,
     description: doc.description,
     section,
-    body: `<div class="wrap"><article class="prose" style="padding:64px 0 96px">${doc.html}</article></div>`,
+    body: `<div class="wrap"><article class="prose" style="padding:48px 0 72px">${doc.html}</article></div>`,
     markdown: doc.markdown,
     jsonLd: doc.slug === "about" ? [organization] : undefined,
     updated: doc.updated,
@@ -469,12 +457,12 @@ function docsNav(docs: Map<string, Doc>, current?: string): string {
 export function docsIndex(docs: Map<string, Doc>): Page {
   const groups = DOC_GROUPS.map(
     (g) =>
-      `<section class="section" style="padding-bottom:40px"><h2 style="margin-bottom:12px">${esc(g.title)}</h2><ul class="rows">${g.slugs
+      `<section><h2 class="section__title">${esc(g.title)}</h2><ul class="rows rows--docs">${g.slugs
         .map((s) => docs.get(s)!)
-        .map((d) => `<li><a href="/docs/${d.slug}">${esc(d.title)}</a><span class="muted" style="flex:2 1 360px">${esc(d.description)}</span></li>`)
+        .map((d) => `<li><a href="/docs/${d.slug}">${esc(d.title)}</a><span class="muted" style="flex-basis:100%;font-size:var(--i-t-small)">${esc(d.description)}</span></li>`)
         .join("")}</ul></section>`,
   ).join("");
-  const body = `<div class="wrap"><header class="pagehead"><h1>Docs</h1><p class="lede">How Kata works, from your first instruction to a run on a real arm. Each page is also available as Markdown: add <span class="mono">.md</span> to its address.</p></header>${groups}</div>`;
+  const body = `<div class="wrap"><header class="pagehead"><h1>Docs</h1><p class="lede">How Kata works, from your first instruction to a run on a real arm. Each page is also available as Markdown: add <span class="mono">.md</span> to its address.</p></header><div class="doc-groups section">${groups}</div></div>`;
   const markdown = `# Kata docs
 
 ${DOC_GROUPS.map((g) => `## ${g.title}\n\n${g.slugs.map((s) => docs.get(s)!).map((d) => `- [${d.title}](${SITE_URL}/docs/${d.slug}.md): ${d.description}`).join("\n")}`).join("\n\n")}
@@ -520,7 +508,7 @@ ${notes.map((n) => `- ${n.date} · ${n.kind} · [${n.title}](${SITE_URL}/notes/$
 }
 
 export function notePage(note: Doc): Page {
-  const body = `<div class="wrap"><div style="padding:48px 0 96px"><p class="meta" style="margin-bottom:16px"><a href="/notes">Notes</a><span class="num">${when(note.date)}</span><span>${esc(note.kind ?? "")}</span></p><article class="prose">${note.html}</article></div></div>`;
+  const body = `<div class="wrap"><div style="padding:40px 0 72px"><p class="meta" style="margin-bottom:16px"><a href="/notes">Notes</a><span class="num">${when(note.date)}</span><span>${esc(note.kind ?? "")}</span></p><article class="prose">${note.html}</article></div></div>`;
   return {
     path: `/notes/${note.slug}`,
     title: note.title,
