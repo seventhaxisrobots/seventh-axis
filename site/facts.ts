@@ -36,7 +36,7 @@ export const KATA = {
 
 export const WINDOWS = {
   version: "0.1.0",
-  sizeMb: 124,
+  sizeMb: 125,
   file: "Kata-Setup-0.1.0.exe",
   url: "https://github.com/seventhaxisrobots/kata-releases/releases/download/v0.1.0/Kata-Setup-0.1.0.exe",
   /** The Microsoft Store listing, once it's live. Until then the site offers the installer only. */
