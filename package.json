@@ -1,31 +1,24 @@
 {
   "name": "seventh-axis",
   "private": true,
-  "version": "0.1.0",
-  "description": "The Seventh Axis website: the robotics company of Kuala Lumpur.",
+  "version": "1.0.0",
+  "description": "The Seventh Axis website: Kata lets AI program robot arms safely.",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.18"
   },
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
-    "preview": "vite preview",
+    "build": "node --experimental-strip-types --no-warnings site/build.ts",
+    "dev": "node --experimental-strip-types --no-warnings site/dev.ts",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test tests/*.test.ts",
-    "waitlist:export": "node scripts/export-waitlist.mjs"
+    "test": "node --experimental-strip-types --no-warnings --test --test-concurrency=2 tests/*.test.ts",
+    "contacts:export": "node scripts/export-contacts.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/archivo": "^5.3.0",
-    "@fontsource-variable/inter": "^5.3.0",
-    "@fontsource/barlow": "^5.3.0",
-    "@fontsource/barlow-semi-condensed": "^5.3.0",
-    "three": "^0.186.1"
+    "marked": "^18.2.1"
   },
   "devDependencies": {
     "@types/node": "^26.6.3",
-    "@types/three": "^0.186.0",
-    "typescript": "^7.0.2",
-    "vite": "^8.3.1"
+    "typescript": "^7.0.2"
   }
 }

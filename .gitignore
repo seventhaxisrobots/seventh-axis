@@ -9,6 +9,7 @@ dist/
 Thumbs.db
 waitlist-*.csv
 bookings-*.csv
+contacts-*.csv
 .waitlist-dev.jsonl
 .bookings-dev.jsonl
 .agents/
