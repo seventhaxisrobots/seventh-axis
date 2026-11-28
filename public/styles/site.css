@@ -300,8 +300,6 @@ td.r, th.r { text-align: right; padding-right: 0; }
 .prose blockquote { margin: 0; padding: 2px 0 2px 14px; border-left: 2px solid var(--i-line-strong); color: var(--i-muted); }
 .prose table { font-size: 13px; }
 .prose img { border: 1px solid var(--i-line-strong); }
-.prose img.portrait { float: left; width: 120px; height: 150px; margin: 4px 20px 8px 0; object-fit: cover; }
-.prose h2 { clear: both; }
 .prose hr { border: 0; border-top: 1px solid var(--i-line); margin: 32px 0; }
 .meta { display: flex; gap: 16px; flex-wrap: wrap; font-size: var(--i-t-small); color: var(--i-muted); }
 .meta .num { color: var(--i-muted); }
@@ -375,3 +373,14 @@ td.r, th.r { text-align: right; padding-right: 0; }
 .doc-groups > section { break-inside: avoid; margin-bottom: 32px; }
 .rows--docs li { gap: 2px 24px; padding: 10px 0; }
 @media (max-width: 900px) { .doc-groups { columns: 1; } }
+
+/* About: 7/12 + 5/12 rows, three-step rows, and plain cards. */
+.cols--7-5 { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.steps--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.card { padding: 20px; border: 1px solid var(--i-line); background: var(--i-surface); }
+.card.col { gap: 10px; }
+.cols--even { align-items: stretch; }
+.person { display: flex; gap: 20px; align-items: flex-start; }
+.person img { width: 132px; height: 165px; object-fit: cover; flex: none; border: 1px solid var(--i-line); }
+@media (max-width: 900px) { .cols--7-5, .steps--3 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) { .person { flex-direction: column; } }

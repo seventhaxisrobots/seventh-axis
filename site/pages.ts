@@ -1,7 +1,7 @@
 // Every page on the site, as HTML for people and Markdown for agents, built
 // from facts.ts and the Markdown in content/.
 
-import { COMPANY, DEMO_RUN, KATA, PRICE, SITE_URL, WINDOWS } from "./facts.ts";
+import { COMPANY, DEMO_RUN, FOUNDER, KATA, PRICE, SITE_URL, WINDOWS } from "./facts.ts";
 import { DOC_GROUPS, type Doc } from "./content.ts";
 import { esc, type Page } from "./layout.ts";
 
@@ -428,7 +428,75 @@ Content-Type: application/json
   };
 }
 
-// ---------- Prose pages (About, legal) ----------
+// ---------- About ----------
+
+// Laid out like the home page. The Markdown copy (content/pages/about.md) carries the same text for agents.
+export function about(doc: Doc): Page {
+  const body = `
+<div class="wrap">
+  <header class="pagehead"><h1>About Seventh Axis</h1><p class="lede">We're a software company in ${esc(COMPANY.city)}. We make Kata, so that AI can program the robot arms factories already own, safely.</p></header>
+</div>
+<div class="wrap sections" style="padding-top:8px">
+  <section class="cols cols--7-5">
+    <div class="col">
+      <h2>Why we started</h2>
+      <p>A robot arm moves on six axes. We think the seventh is understanding: an arm that takes an instruction in the language your team speaks, and a program that has been tested and checked before it ever moves.</p>
+      <p>Malaysian factories keep buying robot arms that end up stuck on one job, because changing what a robot does still takes a specialist, a teach pendant and days of downtime. Large language models are good at turning words into robot programs, and bad at knowing when they're wrong. Kata closes that gap.</p>
+      <p>We don't sell robots. We make the arm you already have worth more.</p>
+    </div>
+    <div class="record">
+      <div class="record__head"><h3>Seventh Axis</h3><span class="status status--clear">Building Kata</span></div>
+      <dl>
+        <dt>Based in</dt><dd>${esc(COMPANY.city)}, Malaysia</dd>
+        <dt>Product</dt><dd>Kata, on the web, Windows and in Claude</dd>
+        <dt>Robots</dt><dd>Universal Robots, UR3e to UR30. Others coming.</dd>
+        <dt>Languages</dt><dd>${langs}</dd>
+        <dt>Approval</dt><dd>Every program, within <span class="num">${mins}</span> <span class="unit">min</span></dd>
+        <dt>Price</dt><dd>${PRICE.label} ${PRICE.per}</dd>
+        <dt>Raising</dt><dd>Pre-seed and seed</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section aria-labelledby="how-we-work">
+    <h2 id="how-we-work" class="section__title">How we work</h2>
+    <ol class="steps steps--3">
+      <li><span class="num">01</span><h3>Tested before it moves</h3><p>Every program an AI writes runs in our sandbox, a digital copy of your cell, until it's clean. Nothing reaches an arm untested.</p></li>
+      <li><span class="num">02</span><h3>Reviewed by us</h3><p>We review and approve every program within ${mins} minutes, at any hour, or tell you exactly what's wrong.</p></li>
+      <li><span class="num">03</span><h3>We stand behind it</h3><p>${LIABILITY}</p></li>
+    </ol>
+  </section>
+
+  <section class="cols cols--even">
+    <article class="card person" aria-labelledby="founder">
+      <img src="/img/founder-960.webp" alt="Zishaan Ahmed" width="132" height="165" loading="lazy">
+      <div class="col">
+        <div><h2 id="founder">Zishaan Ahmed</h2><p class="muted">Founder</p></div>
+        <p>A software and systems engineer in ${esc(COMPANY.city)}. He built Kata end to end: the language planner, the sandbox and digital twin that check every move, the approvals, the web and Windows apps, the Claude connector, and the bridge that runs approved programs on Universal Robots controllers.</p>
+        <div class="actions"><a class="btn" href="${FOUNDER.linkedin}">LinkedIn</a><a class="btn btn-quiet" href="${FOUNDER.github}">GitHub</a></div>
+      </div>
+    </article>
+    <article class="card col" aria-labelledby="investors">
+      <h2 id="investors">Investors</h2>
+      <p>We're raising our <strong>pre-seed and seed</strong> rounds. If you invest in industrial software or robotics in Southeast Asia, we'd like to talk.</p>
+      <p class="muted">Tell us what you'd like to see, and we'll set up a call.</p>
+      <div class="actions"><a class="btn btn-ink" href="/contact?topic=investors">Write to us</a><a class="btn btn-quiet" href="mailto:${COMPANY.email}">${esc(COMPANY.email)}</a></div>
+    </article>
+  </section>
+</div>`;
+  return {
+    path: "/about",
+    title: doc.title,
+    description: doc.description,
+    section: "about",
+    body,
+    markdown: doc.markdown,
+    jsonLd: [organization],
+    updated: doc.updated,
+  };
+}
+
+// ---------- Prose pages (legal) ----------
 
 export function prose(doc: Doc, section: Page["section"]): Page {
   return {
@@ -438,7 +506,6 @@ export function prose(doc: Doc, section: Page["section"]): Page {
     section,
     body: `<div class="wrap"><article class="prose" style="padding:48px 0 72px">${doc.html}</article></div>`,
     markdown: doc.markdown,
-    jsonLd: doc.slug === "about" ? [organization] : undefined,
     updated: doc.updated,
   };
 }

@@ -8,7 +8,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { DOC_GROUPS, load, type Doc } from "./content.ts";
 import { mdPath, render, type Page } from "./layout.ts";
-import { contact, docPage, docsIndex, home, notePage, notesIndex, notFound, pricing, prose } from "./pages.ts";
+import { about, contact, docPage, docsIndex, home, notePage, notesIndex, notFound, pricing, prose } from "./pages.ts";
 import { feed, llmsFull, llmsTxt, openapi, robots, sitemap } from "./agents.ts";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -32,7 +32,7 @@ export function pages(root = ROOT): { pages: Page[]; notes: Doc[] } {
       ...DOC_GROUPS.flatMap((g) => g.slugs).map((s) => docPage(docs, docs.get(s)!)),
       notesIndex(notes),
       ...notes.map(notePage),
-      prose(need("about"), "about"),
+      about(need("about")),
       contact(),
       prose(need("privacy"), "none"),
       prose(need("kata-privacy"), "none"),
